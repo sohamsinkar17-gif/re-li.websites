@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Re-Li AI | Diagnostic Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface": "#1a1c1d",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "secondary-container": "#e2dfe1",
+              "outline": "#6d7b6b",
+              "surface-variant": "#e2e2e4",
+              "secondary-fixed-dim": "#c8c6c8",
+              "on-tertiary-fixed-variant": "#7e2a27",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#772523",
+              "tertiary": "#9c413d",
+              "outline-variant": "#bccbb8",
+              "on-secondary-fixed-variant": "#474649",
+              "primary-fixed": "#72fe88",
+              "on-secondary": "#ffffff",
+              "on-surface-variant": "#3d4a3c",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#f0f0f2",
+              "primary-container": "#34c759",
+              "secondary-fixed": "#e4e2e4",
+              "on-secondary-fixed": "#1b1b1d",
+              "surface-tint": "#006e28",
+              "on-primary-fixed": "#002107",
+              "tertiary-fixed": "#ffdad7",
+              "on-primary-fixed-variant": "#00531c",
+              "tertiary-fixed-dim": "#ffb3ad",
+              "surface-dim": "#d9dadc",
+              "on-tertiary": "#ffffff",
+              "tertiary-container": "#ff8e86",
+              "surface-container": "#eeeef0",
+              "surface": "#f9f9fb",
+              "secondary": "#5f5e60",
+              "primary": "#006e28",
+              "on-secondary-container": "#636264",
+              "primary-fixed-dim": "#53e16f",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#410004",
+              "on-background": "#1a1c1d",
+              "background": "#f9f9fb",
+              "surface-container-low": "#f3f3f5",
+              "inverse-primary": "#53e16f",
+              "on-primary-container": "#004d1a",
+              "inverse-surface": "#2f3132",
+              "surface-container-high": "#e8e8ea",
+              "surface-bright": "#f9f9fb",
+              "surface-container-highest": "#e2e2e4"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #1a1c1d;
+            color: #f9f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(26, 28, 29, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .glow-pulse {
+            box-shadow: 0 0 40px rgba(52, 199, 89, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 w-full z-50 bg-neutral-950/80 backdrop-blur-xl dark:bg-neutral-950/80 shadow-[0px_20px_40px_rgba(26,28,29,0.04)] flex items-center justify-between px-10 h-20 w-full">
+<div class="text-2xl font-black tracking-tighter text-green-500 dark:text-green-400 uppercase font-['Inter'] tracking-tight antialiased">
+            Re-Li AI
+        </div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-green-400 font-bold border-b-2 border-green-500 pb-1 font-['Inter'] font-medium uppercase tracking-[0.05em] text-xs transition-all duration-300" href="#">Real-time Analysis</a>
+<a class="text-neutral-400 hover:text-neutral-200 transition-colors font-['Inter'] font-medium uppercase tracking-[0.05em] text-xs" href="#">Predictive Models</a>
+<a class="text-neutral-400 hover:text-neutral-200 transition-colors font-['Inter'] font-medium uppercase tracking-[0.05em] text-xs" href="#">Historical Reports</a>
+</nav>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-neutral-400 hover:scale-105 transition-transform duration-400 ease-out cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-neutral-400 hover:scale-105 transition-transform duration-400 ease-out cursor-pointer">settings</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold hover:scale-105 transition-transform duration-400 ease-out active:scale-95 duration-200">
+                Run New Diagnostic
+            </button>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="hidden lg:flex flex-col border-r border-neutral-800 h-screen w-72 fixed left-0 top-0 z-40 bg-neutral-900 dark:bg-neutral-950 font-['Inter'] font-medium uppercase tracking-[0.05em] text-xs">
+<div class="p-8 mt-20">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center">
+<div class="w-3 h-3 bg-primary-container rounded-full glow-pulse"></div>
+</div>
+<div>
+<h3 class="text-neutral-100 text-lg font-bold normal-case tracking-normal">Diagnostics Engine</h3>
+<p class="text-green-500 text-[10px] tracking-widest">ACTIVE CONNECTIVITY</p>
+</div>
+</div>
+<div class="space-y-2">
+<a class="bg-green-500/10 text-green-400 border-l-4 border-green-500 flex items-center gap-4 px-6 py-4 hover:translate-x-1 duration-400 transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span>Real-time Analysis</span>
+</a>
+<a class="text-neutral-500 flex items-center gap-4 px-6 py-4 hover:bg-neutral-800/50 hover:translate-x-1 duration-400 transition-all" href="#">
+<span class="material-symbols-outlined">online_prediction</span>
+<span>Predictive Models</span>
+</a>
+<a class="text-neutral-500 flex items-center gap-4 px-6 py-4 hover:bg-neutral-800/50 hover:translate-x-1 duration-400 transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Historical Reports</span>
+</a>
+</div>
+</div>
+<div class="mt-auto p-8 border-t border-neutral-800">
+<div class="space-y-4">
+<a class="text-neutral-500 flex items-center gap-4 hover:text-neutral-200 transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>System Status</span>
+</a>
+<a class="text-neutral-500 flex items-center gap-4 hover:text-neutral-200 transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="lg:ml-72 pt-24 px-10 pb-20 max-w-[1600px]">
+<!-- Hero Header Section -->
+<section class="mb-20">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-10">
+<div class="max-w-2xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="flex h-3 w-3 rounded-full bg-primary-container animate-pulse"></span>
+<span class="text-primary-container font-mono tracking-[0.2em] text-xs uppercase">AI Diagnostic Engine: Active</span>
+</div>
+<h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter leading-tight mb-6">
+                        Real-time <br/><span class="text-neutral-400">Cell Topology</span>
+</h1>
+</div>
+<div class="flex flex-wrap gap-12 border-l border-neutral-800 pl-10">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Cells Analyzed</p>
+<p class="text-3xl font-bold font-mono">142</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Processing</p>
+<p class="text-3xl font-bold font-mono text-primary-container">RUL...</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-neutral-500 mb-1">Accuracy</p>
+<p class="text-3xl font-bold font-mono">98.4%</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Visualization & Predictive Analytics Bento -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-8 mb-20">
+<!-- Central Battery Viz -->
+<div class="xl:col-span-8 bg-neutral-900/50 rounded-[2rem] p-12 relative overflow-hidden flex flex-col justify-center min-h-[500px]">
+<div class="relative z-10 flex flex-col items-center">
+<div class="relative w-full max-w-lg aspect-square">
+<!-- Abstract Battery Visual representation -->
+<div class="absolute inset-0 bg-gradient-to-tr from-primary-container/20 to-transparent rounded-full blur-3xl"></div>
+<img alt="Battery Diagnostic Render" class="w-full h-full object-contain mix-blend-screen opacity-80" data-alt="Futuristic 3D render of an electric vehicle battery pack with glowing neon green circuit patterns and translucent casing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo7FS4OebAO7ZsBkktxTPbttA4L-QrAggx5kRZQBYnAX8YEvpKurxfrAjAHNWIJL00RXSRdWYK8sVJpX8yHStfLH_SpVnm0qeN-Nm8utCrFNaF6G_UypC8FAQvXrQNJg0mfjwfgi6efN6yFRQfl2FrRbDpRv1ALn1ZTpq9AWCqVgAt1tgEQFY1iJ-T2RHsZfSQUTFDy4GpnNIWD9Lo9_vTPKDOWtb5R3zxoYmc-ykdIQHn5Rz7n2QDlkvY47DCfQI3EDmF9zr1-2i-"/>
+<!-- Pulse Overlay -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-primary-container/40 rounded-full blur-2xl glow-pulse"></div>
+</div>
+</div>
+<!-- Floating Labels -->
+<div class="absolute bottom-10 left-10 p-4 glass-panel rounded-xl">
+<p class="text-[10px] text-neutral-500 uppercase">Core Temperature</p>
+<p class="text-xl font-bold">24.8°C</p>
+</div>
+<div class="absolute top-10 right-10 p-4 glass-panel rounded-xl">
+<p class="text-[10px] text-neutral-500 uppercase">Input Voltage</p>
+<p class="text-xl font-bold">398.2V</p>
+</div>
+</div>
+<!-- Grading Output Card -->
+<div class="xl:col-span-4 flex flex-col gap-8">
+<div class="bg-primary-container rounded-[2rem] p-10 text-on-primary-container flex flex-col justify-between h-full">
+<div>
+<div class="flex justify-between items-start mb-10">
+<span class="text-xs font-bold uppercase tracking-widest opacity-80">AI Assessment</span>
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<p class="text-8xl font-black tracking-tighter mb-4">A+</p>
+<h2 class="text-2xl font-bold leading-tight">Certified for Second-Life Storage</h2>
+</div>
+<div class="mt-10 pt-10 border-t border-on-primary-container/20">
+<p class="text-sm leading-relaxed opacity-90 italic">
+                            "Current degradation curve suggests 92% structural integrity. Recommend deployment in stationary residential BESS arrays."
+                        </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Grid: 3x3 Diagnostic Parameters -->
+<section class="mb-24">
+<h2 class="text-[10px] uppercase tracking-[0.4em] text-neutral-500 mb-10">Neural Metric Grid</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Grid Items -->
+<div class="bg-neutral-900/40 p-8 rounded-3xl hover:bg-neutral-800 transition-all duration-300">
+<div class="flex justify-between mb-4">
+<p class="text-[10px] uppercase text-neutral-500">Voltage Variance</p>
+<span class="text-primary-container text-xs font-mono">0.02Δ</span>
+</div>
+<div class="h-12 flex items-end gap-1 mb-4">
+<div class="bg-primary-container/20 h-4 w-full rounded-sm"></div>
+<div class="bg-primary-container/40 h-6 w-full rounded-sm"></div>
+<div class="bg-primary-container/60 h-8 w-full rounded-sm"></div>
+<div class="bg-primary-container h-12 w-full rounded-sm"></div>
+<div class="bg-primary-container/80 h-10 w-full rounded-sm"></div>
+</div>
+<p class="text-xl font-bold">Stable</p>
+</div>
+<div class="bg-neutral-900/40 p-8 rounded-3xl hover:bg-neutral-800 transition-all duration-300">
+<div class="flex justify-between mb-4">
+<p class="text-[10px] uppercase text-neutral-500">Internal Resistance</p>
+<span class="text-primary-container text-xs font-mono">1.2mΩ</span>
+</div>
+<div class="h-12 flex items-end gap-1 mb-4">
+<div class="bg-primary-container h-6 w-full rounded-sm"></div>
+<div class="bg-primary-container/80 h-4 w-full rounded-sm"></div>
+<div class="bg-primary-container/60 h-5 w-full rounded-sm"></div>
+<div class="bg-primary-container/40 h-8 w-full rounded-sm"></div>
+<div class="bg-primary-container h-10 w-full rounded-sm"></div>
+</div>
+<p class="text-xl font-bold">Nominal</p>
+</div>
+<div class="bg-neutral-900/40 p-8 rounded-3xl hover:bg-neutral-800 transition-all duration-300">
+<div class="flex justify-between mb-4">
+<p class="text-[10px] uppercase text-neutral-500">Cycle Count</p>
+<span class="text-primary-container text-xs font-mono">1,142</span>
+</div>
+<div class="h-12 flex items-end gap-1 mb-4">
+<div class="bg-primary-container h-12 w-full rounded-sm"></div>
+<div class="bg-primary-container h-12 w-full rounded-sm opacity-20"></div>
+<div class="bg-primary-container h-12 w-full rounded-sm opacity-10"></div>
+<div class="bg-primary-container h-12 w-full rounded-sm opacity-5"></div>
+</div>
+<p class="text-xl font-bold">L2 Phase</p>
+</div>
+<div class="bg-neutral-900/40 p-8 rounded-3xl hover:bg-neutral-800 transition-all duration-300">
+<div class="flex justify-between mb-4">
+<p class="text-[10px] uppercase text-neutral-500">Thermal Stability</p>
+<span class="text-primary-container text-xs font-mono">99.1%</span>
+</div>
+<div class="h-12 flex items-end gap-1 mb-4">
+<div class="bg-primary-container h-10 w-full rounded-sm"></div>
+<div class="bg-primary-container h-11 w-full rounded-sm"></div>
+<div class="bg-primary-container h-12 w-full rounded-sm"></div>
+<div class="bg-primary-container h-10 w-full rounded-sm"></div>
+<div class="bg-primary-container h-11 w-full rounded-sm"></div>
+</div>
+<p class="text-xl font-bold">Cooling Opt.</p>
+</div>
+<div class="bg-neutral-900/40 p-8 rounded-3xl hover:bg-neutral-800 transition-all duration-300">
+<div class="flex justify-between mb-4">
+<p class="text-[10px] uppercase text-neutral-500">Chemical Health Index</p>
+<span class="text-primary-container text-xs font-mono">88.4 SOH</span>
+</div>
+<div class="h-12 flex items-end gap-1 mb-4">
+<div class="bg-primary-container h-8 w-full rounded-sm"></div>
+<div class="bg-primary-container/80 h-7 w-full rounded-sm"></div>
+<div class="bg-primary-container/60 h-6 w-full rounded-sm"></div>
+<div class="bg-primary-container/40 h-5 w-full rounded-sm"></div>
+<div class="bg-primary-container/20 h-4 w-full rounded-sm"></div>
+</div>
+<p class="text-xl font-bold">Good</p>
+</div>
+<div class="bg-neutral-900/40 p-8 rounded-3xl hover:bg-neutral-800 transition-all duration-300">
+<div class="flex justify-between mb-4">
+<p class="text-[10px] uppercase text-neutral-500">Peak Discharge</p>
+<span class="text-primary-container text-xs font-mono">450A</span>
+</div>
+<div class="h-12 flex items-end gap-1 mb-4">
+<div class="bg-primary-container/20 h-4 w-full rounded-sm"></div>
+<div class="bg-primary-container/40 h-6 w-full rounded-sm"></div>
+<div class="bg-primary-container h-12 w-full rounded-sm"></div>
+<div class="bg-primary-container/60 h-8 w-full rounded-sm"></div>
+<div class="bg-primary-container/40 h-6 w-full rounded-sm"></div>
+</div>
+<p class="text-xl font-bold">Validated</p>
+</div>
+</div>
+</section>
+<!-- Predictive Analytics & Comparison -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- RUL Prediction -->
+<div class="bg-neutral-900/50 p-12 rounded-[2rem] flex flex-col justify-between">
+<div>
+<h3 class="text-neutral-500 text-[10px] uppercase tracking-widest mb-6">Remaining Useful Life (RUL) Prediction</h3>
+<div class="flex items-baseline gap-4 mb-8">
+<span class="text-6xl font-black">98%</span>
+<span class="text-neutral-500 text-lg uppercase font-bold tracking-tight">Confidence Interval</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-neutral-400">Estimated Cycles Remaining</span>
+<span class="text-primary-container">2,450 / 3,000</span>
+</div>
+<div class="w-full h-4 bg-neutral-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container glow-pulse" style="width: 81%"></div>
+</div>
+</div>
+</div>
+<div class="mt-12 flex gap-10">
+<div>
+<p class="text-[10px] uppercase text-neutral-500 mb-1">Projected End-of-Life</p>
+<p class="text-2xl font-bold">Q3 2031</p>
+</div>
+<div>
+<p class="text-[10px] uppercase text-neutral-500 mb-1">Current Drain Efficiency</p>
+<p class="text-2xl font-bold text-primary-container">99.4%</p>
+</div>
+</div>
+</div>
+<!-- Side-by-Side Comparison -->
+<div class="space-y-8">
+<h3 class="text-neutral-500 text-[10px] uppercase tracking-widest px-4">Model Inference Matrix</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-neutral-800/30 p-8 rounded-3xl border-l-2 border-neutral-700">
+<p class="text-[10px] uppercase text-neutral-500 mb-6">Raw Telemetry</p>
+<ul class="space-y-4">
+<li class="flex justify-between border-b border-neutral-800 pb-2">
+<span class="text-neutral-400 text-xs">V_Pack</span>
+<span class="text-xs font-mono">398.24</span>
+</li>
+<li class="flex justify-between border-b border-neutral-800 pb-2">
+<span class="text-neutral-400 text-xs">I_Load</span>
+<span class="text-xs font-mono">12.5A</span>
+</li>
+<li class="flex justify-between border-b border-neutral-800 pb-2">
+<span class="text-neutral-400 text-xs">T_Avg</span>
+<span class="text-xs font-mono">24.1C</span>
+</li>
+</ul>
+</div>
+<div class="bg-primary-container/5 p-8 rounded-3xl border-l-2 border-primary-container">
+<p class="text-[10px] uppercase text-primary-container mb-6 font-bold">AI Inferred Metrics</p>
+<ul class="space-y-4">
+<li class="flex justify-between border-b border-primary-container/10 pb-2">
+<span class="text-neutral-200 text-xs">Anode_Stress</span>
+<span class="text-xs font-mono text-primary-container">Low</span>
+</li>
+<li class="flex justify-between border-b border-primary-container/10 pb-2">
+<span class="text-neutral-200 text-xs">Dendrite_Prob</span>
+<span class="text-xs font-mono text-primary-container">0.004%</span>
+</li>
+<li class="flex justify-between border-b border-primary-container/10 pb-2">
+<span class="text-neutral-200 text-xs">Latent_Loss</span>
+<span class="text-xs font-mono text-primary-container">Negligible</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="bg-neutral-900/80 p-6 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-container">model_training</span>
+<div>
+<p class="text-xs font-bold">Hyperparameter Sync</p>
+<p class="text-[10px] text-neutral-500">LLM-Griffin v4.2 Running</p>
+</div>
+</div>
+<button class="text-xs font-bold uppercase tracking-widest text-primary-container hover:underline">View Logs</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating UI Decoration -->
+<div class="fixed bottom-10 right-10 z-50">
+<button class="w-16 h-16 bg-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+</button>
+</div>
+</body></html>

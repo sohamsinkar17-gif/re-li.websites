@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReLi | AI-Powered EV Battery Diagnostics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdad7",
+                        "secondary-fixed": "#e4e2e4",
+                        "primary-container": "#34c759",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e2e2e4",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#9c413d",
+                        "surface": "#f9f9fb",
+                        "surface-container": "#eeeef0",
+                        "surface-variant": "#e2e2e4",
+                        "secondary-fixed-dim": "#c8c6c8",
+                        "primary-fixed": "#72fe88",
+                        "secondary-container": "#e2dfe1",
+                        "on-secondary-fixed-variant": "#474649",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#5f5e60",
+                        "on-tertiary-fixed": "#410004",
+                        "outline-variant": "#bccbb8",
+                        "inverse-primary": "#53e16f",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f5",
+                        "outline": "#6d7b6b",
+                        "primary-fixed-dim": "#53e16f",
+                        "on-primary-fixed-variant": "#00531c",
+                        "primary": "#006e28",
+                        "background": "#f9f9fb",
+                        "tertiary-container": "#ff8e86",
+                        "on-secondary-fixed": "#1b1b1d",
+                        "inverse-on-surface": "#f0f0f2",
+                        "on-secondary-container": "#636264",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c1d",
+                        "on-primary-container": "#004d1a",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-dim": "#d9dadc",
+                        "on-surface-variant": "#3d4a3c",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2f3132",
+                        "surface-tint": "#006e28",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#772523",
+                        "on-background": "#1a1c1d",
+                        "on-primary-fixed": "#002107",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f9f9fb",
+                        "on-tertiary-fixed-variant": "#7e2a27"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .hero-gradient { background: radial-gradient(circle at 70% 50%, rgba(52, 199, 89, 0.15) 0%, rgba(29, 29, 31, 0) 60%); }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-transparent backdrop-blur-md sticky top-0 z-50 transition-colors duration-500 dark:bg-black/20 w-full top-0">
+<div class="max-w-7xl mx-auto px-8 flex justify-between items-center h-20">
+<div class="text-2xl font-bold tracking-tighter text-neutral-900 dark:text-white">ReLi</div>
+<div class="hidden md:flex space-x-12 items-center">
+<a class="text-neutral-900 dark:text-white font-semibold font-sans tracking-tight text-sm font-medium hover:text-green-600 transition-colors" href="#">About</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-sans tracking-tight text-sm font-medium hover:text-green-600 transition-colors" href="#">Technology</a>
+<a class="text-neutral-500 dark:text-neutral-400 font-sans tracking-tight text-sm font-medium hover:text-green-600 transition-colors" href="#">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full font-medium text-sm hover:scale-102 duration-400 transition-transform">
+                Book a Diagnostic
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center bg-[#1D1D1F] overflow-hidden">
+<div class="absolute inset-0 hero-gradient"></div>
+<div class="max-w-7xl mx-auto px-8 relative z-10 w-full grid md:grid-cols-2 gap-12 items-center">
+<div class="max-w-2xl">
+<h1 class="text-white text-5xl md:text-[80px] font-bold leading-[1.05] tracking-tighter mb-8">
+                    SEA's EV Batteries Are Dying in the Dark.
+                </h1>
+<p class="text-neutral-400 text-xl md:text-2xl font-light mb-12 leading-relaxed">
+                    Millions of electric vehicle batteries are entering the second-life market with zero transparency. ReLi's AI diagnostics illuminate the path to circularity.
+                </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform">
+                        Get a Diagnostic
+                    </button>
+<button class="border border-white/20 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/10 transition-colors">
+                        Learn More
+                    </button>
+</div>
+</div>
+<div class="relative flex justify-center items-center">
+<div class="w-72 h-[450px] bg-neutral-900 rounded-[40px] border border-white/10 relative overflow-hidden flex flex-col justify-end p-8 shadow-2xl">
+<div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-primary-container/20 to-transparent"></div>
+<div class="w-full h-64 bg-primary-container/20 rounded-2xl relative mb-4">
+<div class="absolute bottom-0 left-0 w-full h-[88%] bg-primary-container rounded-2xl shadow-[0_0_40px_rgba(52,199,89,0.4)] transition-all"></div>
+<div class="absolute inset-0 flex items-center justify-center text-on-primary-container font-bold text-4xl">88%</div>
+</div>
+<div class="text-white">
+<div class="text-xs uppercase tracking-widest text-neutral-500 mb-1">State of Health</div>
+<div class="text-xl font-bold">LFP Modular Pack</div>
+</div>
+<div class="absolute top-8 right-8 animate-pulse">
+<div class="w-3 h-3 bg-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Problem Section -->
+<section class="py-32 bg-white">
+<div class="max-w-7xl mx-auto px-8">
+<h2 class="text-on-background text-4xl md:text-[64px] font-bold tracking-tighter leading-tight mb-24 max-w-3xl">
+                The Battery Crisis No One Is Solving.
+            </h2>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="bg-surface-container-low p-12 rounded-[32px] flex flex-col justify-between aspect-square">
+<div class="text-primary text-6xl font-bold tracking-tighter">30-40%</div>
+<div>
+<h3 class="text-2xl font-bold mb-4">Value Depreciation</h3>
+<p class="text-secondary leading-relaxed">EV residual value plummets without verified health certifications.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-12 rounded-[32px] flex flex-col justify-between aspect-square">
+<div class="text-primary text-6xl font-bold tracking-tighter">3-7 Days</div>
+<div>
+<h3 class="text-2xl font-bold mb-4">Traditional Wait</h3>
+<p class="text-secondary leading-relaxed">Current lab testing is too slow for commercial fleet operations.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-12 rounded-[32px] flex flex-col justify-between aspect-square">
+<div class="text-primary text-6xl font-bold tracking-tighter">100M+</div>
+<div>
+<h3 class="text-2xl font-bold mb-4">Dead Cells</h3>
+<p class="text-secondary leading-relaxed">Batteries destined for landfills due to lack of grading intelligence.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Solution Showcase -->
+<section class="bg-[#1D1D1F] py-32 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 space-y-48">
+<!-- Block 1 -->
+<div class="grid md:grid-cols-2 gap-24 items-center">
+<div>
+<span class="text-primary-container font-bold tracking-widest text-sm uppercase mb-6 block">Hardware Agnostic</span>
+<h3 class="text-white text-4xl md:text-5xl font-bold tracking-tight mb-8">Multi-Brand Lab</h3>
+<p class="text-neutral-400 text-lg leading-relaxed mb-10">Our testing architecture connects seamlessly with any BMS, providing a unified standard for Tesla, BYD, VinFast, and beyond.</p>
+<div class="inline-flex items-center text-primary-container font-semibold group cursor-pointer">
+                        Explore Compatibility <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</div>
+<div class="relative aspect-video bg-neutral-900 rounded-[32px] overflow-hidden">
+<img class="w-full h-full object-cover opacity-60" data-alt="high-tech laboratory environment with various ev battery packs connected to glowing diagnostic equipment in a dark setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA-JnZAPgxJqyM5vSTgEgN_BrLyM1kZbNBytUihk1c5DWEN3aUh4WKfdT4FaS-VActoT1e1IvvPHx0RGSX575nqnS5RVT8dIxBa_q9a_JlEAFS_rmt6RJxktORKImT94eV-tiOOD-eGiprkcpJIOgWEvRwxWNp9uRqKXAKepNmmhLP_jpUSExdhGt-QvC1WCg78fvDlX9wwbDg67xQIH2ri7vohpD756eTEyhDj7IlRtFa5bzVnhnGkX6loh5U1Msy5Jccf_eVvG4r"/>
+</div>
+</div>
+<!-- Block 2 -->
+<div class="grid md:grid-cols-2 gap-24 items-center">
+<div class="md:order-2">
+<span class="text-primary-container font-bold tracking-widest text-sm uppercase mb-6 block">Precision Core</span>
+<h3 class="text-white text-4xl md:text-5xl font-bold tracking-tight mb-8">AI-Driven Grading Engine</h3>
+<p class="text-neutral-400 text-lg leading-relaxed mb-10">Advanced machine learning models predict Remaining Useful Life (RUL) with 98% accuracy in a fraction of the time.</p>
+<div class="bg-neutral-800/50 p-6 rounded-2xl border border-white/5">
+<div class="flex items-center gap-4 mb-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">neurology</span>
+<span class="text-white font-medium">Processing real-time cell telemetry...</span>
+</div>
+<div class="w-full bg-neutral-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-3/4"></div>
+</div>
+</div>
+</div>
+<div class="md:order-1 relative aspect-square bg-neutral-900 rounded-[32px] overflow-hidden">
+<img class="w-full h-full object-cover opacity-40" data-alt="abstract digital visualization of complex neural networks and data streams in vibrant electric green colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMIFKTNN66m9xHnxp_LFY-aQmR22Lz0dl0jb5IV-X4ilrNmthTO_TQqijyRviZYOW-EFSCWkfhbL4yuDRF01LWChCse_99Cf80-QxgaulhRHkk_8qxV_10NN20k9qXiQKm7QgsD8xE1j5EGILmDZ_ShtEe4njQwDa63p_6_vVso8eJ2T8Fn_gEJo2nun1EIzWPfiy9VsnHBbROp7FHnxcOad3JIhQEj-OtvDFlOuSlMJyJV86W1byoucg_5lGqzKDi7OK5mz3da09k"/>
+</div>
+</div>
+<!-- Block 3 -->
+<div class="grid md:grid-cols-2 gap-24 items-center">
+<div>
+<span class="text-primary-container font-bold tracking-widest text-sm uppercase mb-6 block">Infrastructure</span>
+<h3 class="text-white text-4xl md:text-5xl font-bold tracking-tight mb-8">Fast &amp; Scalable Hubs</h3>
+<p class="text-neutral-400 text-lg leading-relaxed mb-10">Strategically located diagnostic hubs across Southeast Asia ensure your fleet never stays idle for long.</p>
+<button class="bg-white text-[#1D1D1F] px-8 py-4 rounded-full font-bold hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                        View Hub Network
+                    </button>
+</div>
+<div class="relative aspect-video bg-neutral-900 rounded-[32px] overflow-hidden">
+<img class="w-full h-full object-cover opacity-60" data-alt="architectural rendering of a modern clean industrial facility with solar panels and ev charging stations at sunset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMz6-nXu04dRihdEZMOB_fHa4ZrfRh4rvVMZqy9v681ogvX1mpjXEjdgU5D-BGcEkghlYY9GIKtI4rbJUXZFZQgtp7hpkhQZnKbLNObrm3ciVwh4bNe4sXNABE0LcUn2-yMfeME2Eepk92tyZX7J2e1_MeDo8uVdCe5jwBy9qcYKrcEbaznBMM47qQA7-LknncorY-qefhnJxExZmRJlY0_mVEzeUue7IGbsGKorNK-lObC6qDap_MDsEvgf2IShgxIu7N_3HxmiZj"/>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-32 bg-white">
+<div class="max-w-7xl mx-auto px-8">
+<h2 class="text-on-background text-4xl md:text-[64px] font-bold tracking-tighter mb-24">The Diagnostic Journey</h2>
+<div class="relative">
+<div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-surface-container"></div>
+<div class="grid md:grid-cols-4 gap-12">
+<div class="relative group">
+<div class="w-24 h-24 bg-surface-container-low rounded-full flex items-center justify-center mb-8 relative z-10 transition-colors group-hover:bg-primary-container group-hover:text-white">
+<span class="material-symbols-outlined text-3xl">move_to_inbox</span>
+</div>
+<h4 class="text-2xl font-bold mb-4">Drop Off</h4>
+<p class="text-secondary">Send your packs or whole vehicle to any ReLi certified hub.</p>
+</div>
+<div class="relative group">
+<div class="w-24 h-24 bg-surface-container-low rounded-full flex items-center justify-center mb-8 relative z-10 transition-colors group-hover:bg-primary-container group-hover:text-white">
+<span class="material-symbols-outlined text-3xl">settings_input_component</span>
+</div>
+<h4 class="text-2xl font-bold mb-4">Diagnose</h4>
+<p class="text-secondary">Rapid telemetry extraction via our proprietary AI connectors.</p>
+</div>
+<div class="relative group">
+<div class="w-24 h-24 bg-surface-container-low rounded-full flex items-center justify-center mb-8 relative z-10 transition-colors group-hover:bg-primary-container group-hover:text-white">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<h4 class="text-2xl font-bold mb-4">Grade</h4>
+<p class="text-secondary">AI models classify cells into Tier 1 (Resale) or Tier 2 (Energy Storage).</p>
+</div>
+<div class="relative group">
+<div class="w-24 h-24 bg-surface-container-low rounded-full flex items-center justify-center mb-8 relative z-10 transition-colors group-hover:bg-primary-container group-hover:text-white">
+<span class="material-symbols-outlined text-3xl">local_shipping</span>
+</div>
+<h4 class="text-2xl font-bold mb-4">Route</h4>
+<p class="text-secondary">Instant logistics to the next best destination in the circular economy.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Who We Serve -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<h2 class="text-on-background text-4xl md:text-5xl font-bold tracking-tighter mb-20 text-center">Built for the Ecosystem</h2>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">directions_car</span>
+<h4 class="text-xl font-bold mb-3">Fleet Operators</h4>
+<p class="text-secondary text-sm leading-relaxed">Optimize vehicle turnover and maximize salvage value for large scale fleets.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">battery_charging_90</span>
+<h4 class="text-xl font-bold mb-3">Second-Life Buyers</h4>
+<p class="text-secondary text-sm leading-relaxed">Source verified battery cells for stationary energy storage applications with confidence.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">factory</span>
+<h4 class="text-xl font-bold mb-3">OEMs &amp; Dealers</h4>
+<p class="text-secondary text-sm leading-relaxed">Automate warranty assessments and trade-in valuations at the point of sale.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[24px] hover:translate-y-[-8px] transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">recycling</span>
+<h4 class="text-xl font-bold mb-3">Recyclers</h4>
+<p class="text-secondary text-sm leading-relaxed">Identify high-value mineral concentrations before the shredding process begins.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Numbers/Impact -->
+<section class="py-32 bg-[#1D1D1F]">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+<div class="space-y-4">
+<div class="text-white text-5xl md:text-7xl font-bold tracking-tighter">4 Hours</div>
+<p class="text-primary-container font-medium uppercase tracking-widest text-xs">Diagnostic Time</p>
+</div>
+<div class="space-y-4">
+<div class="text-white text-5xl md:text-7xl font-bold tracking-tighter">60-70%</div>
+<p class="text-primary-container font-medium uppercase tracking-widest text-xs">Cost Reduction</p>
+</div>
+<div class="space-y-4">
+<div class="text-white text-5xl md:text-7xl font-bold tracking-tighter">1.36B</div>
+<p class="text-primary-container font-medium uppercase tracking-widest text-xs">TAM (SGD)</p>
+</div>
+<div class="space-y-4">
+<div class="text-white text-5xl md:text-7xl font-bold tracking-tighter">35%</div>
+<p class="text-primary-container font-medium uppercase tracking-widest text-xs">CO2 Offset</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission Pull Quote -->
+<section class="py-40 bg-white">
+<div class="max-w-4xl mx-auto px-8 text-center">
+<blockquote class="text-3xl md:text-[44px] leading-tight font-medium italic tracking-tight text-on-background mb-12">
+                "The future of sustainable mobility isn't just about making new batteries—it's about never letting a single kilowatt-hour go to waste."
+            </blockquote>
+<p class="text-secondary font-semibold uppercase tracking-[0.2em] text-sm">The ReLi Circular Vision</p>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 bg-[#1D1D1F] overflow-hidden relative">
+<div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-primary-container/10 blur-[120px]"></div>
+<div class="max-w-7xl mx-auto px-8 relative z-10 text-center">
+<h2 class="text-white text-5xl md:text-7xl font-bold tracking-tighter mb-12">Ready to Know Your Battery?</h2>
+<p class="text-neutral-400 text-xl md:text-2xl mb-16 max-w-2xl mx-auto">Join the leading EV operators in Southeast Asia using ReLi to unlock hidden asset value.</p>
+<button class="bg-primary-container text-on-primary-container px-12 py-6 rounded-full text-xl font-bold hover:scale-105 transition-transform shadow-[0_0_40px_rgba(52,199,89,0.3)]">
+                Book a Diagnostic
+            </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-neutral-950 dark:bg-black w-full pt-24 pb-12">
+<div class="max-w-7xl mx-auto px-8 flex flex-col items-start">
+<div class="grid md:grid-cols-4 gap-16 w-full mb-24">
+<div class="col-span-2">
+<div class="text-white font-bold text-3xl mb-8">ReLi</div>
+<p class="text-neutral-400 body-lg line-height-1.6 max-w-sm">
+                        AI-powered battery intelligence for a circular Southeast Asian EV ecosystem. Headquartered in Singapore, serving the region.
+                    </p>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Navigation</h5>
+<ul class="space-y-4">
+<li><a class="text-neutral-500 hover:text-green-400 transition-colors" href="#">About</a></li>
+<li><a class="text-neutral-500 hover:text-green-400 transition-colors" href="#">Technology</a></li>
+<li><a class="text-neutral-500 hover:text-green-400 transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Contact</h5>
+<p class="text-neutral-500 mb-4 hover:text-green-400 transition-colors">info.teamreli@gmail.com</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-neutral-500 hover:text-green-400 cursor-pointer">share</span>
+<span class="material-symbols-outlined text-neutral-500 hover:text-green-400 cursor-pointer">linked_camera</span>
+</div>
+</div>
+</div>
+<div class="w-full pt-8 border-t border-white/5 flex justify-between items-center text-sm text-neutral-500">
+<span>© 2024 ReLi. All rights reserved.</span>
+<div class="flex gap-8">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
